@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#44206f">
+  <title>Happy Birthday!</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #342549;
+      --pink: #fa6689;
+      --purple: #8056d8;
+      --gold: #ffbd59;
+    }
+    * { box-sizing: border-box; }
+    body {
+      min-height: 100vh;
+      margin: 0;
+      overflow-x: hidden;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      color: #f6efff;
+      font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+      background:
+        radial-gradient(ellipse at 14% 15%, #9d69d8 0, transparent 38%),
+        radial-gradient(ellipse at 88% 82%, #301353 0, transparent 42%),
+        linear-gradient(135deg, #27103f, #63369a 52%, #351657);
+    }
+    .scene { position: relative; width: min(100%, 960px); text-align: center; }
+    .layout { display: grid; grid-template-columns: minmax(0, 560px); justify-content: center; align-items: center; gap: 28px; text-align: left; }
+    .form-card { padding: 30px; border: 1px solid rgba(226, 204, 255, .25); border-radius: 26px; background: rgba(39, 16, 63, .68); box-shadow: 0 20px 55px rgba(20, 8, 38, .22); }
+    .form-card h2 { margin: 0 0 8px; color: #ffd65a; font: 700 1.65rem Georgia, "Times New Roman", serif; }
+    .form-intro { margin: 0 0 22px; color: #d9c8ec; line-height: 1.5; font-size: .94rem; }
+    .field { display: block; margin: 0 0 16px; color: #f6efff; font-size: .88rem; font-weight: 700; }
+    .field input, .field textarea { display: block; width: 100%; margin-top: 7px; padding: 12px 13px; border: 1px solid rgba(226, 204, 255, .34); border-radius: 12px; color: #342549; background: #fffaff; font: inherit; font-weight: 400; }
+    .field textarea { min-height: 100px; resize: vertical; line-height: 1.45; }
+    .field input:focus, .field textarea:focus { outline: 3px solid #ffbd59; outline-offset: 2px; }
+    .save-button { width: 100%; min-height: 50px; border: 0; border-radius: 999px; color: white; background: linear-gradient(135deg, #fa6689, #a45ad1); font: inherit; font-weight: 800; cursor: pointer; }
+    .save-button:hover { filter: brightness(1.08); }
+    .countdown { margin: 0 0 18px; padding: 14px; border-radius: 14px; background: rgba(255,255,255,.08); color: #ffe5a1; text-align: center; }
+    .countdown strong { display:block; color:#fff; margin-bottom:4px; }
+    .card {
+      position: relative;
+      z-index: 1;
+      padding: clamp(34px, 7vw, 64px) clamp(22px, 7vw, 70px) 42px;
+      overflow: hidden;
+      border: 1px solid rgba(226, 204, 255, .3);
+      border-radius: 34px;
+      background: linear-gradient(145deg, rgba(116, 69, 171, .92), rgba(63, 31, 100, .94));
+      box-shadow: 0 24px 70px rgba(20, 8, 38, .35);
+      backdrop-filter: blur(8px);
+      animation: arrive .8s cubic-bezier(.2,.8,.2,1) both;
+    }
+    .eyebrow {
+      margin: 0 0 12px;
+      color: #e2c8ff;
+      font-size: .78rem;
+      font-weight: 800;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+    }
+    h1 {
+      margin: 0;
+      color: #ffd65a;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(3rem, 10vw, 6rem);
+      font-weight: 700;
+      letter-spacing: -.055em;
+      line-height: .98;
+      text-shadow: 0 0 8px #ffdf70, 0 0 20px #ffc928aa, 0 4px 0 #a66b16;
+    }
+    .name { display: block; color: #ffd65a; }
+    .message { margin: 24px auto 28px; max-width: 420px; color: #eee3fb; font-size: clamp(1rem, 2.5vw, 1.15rem); line-height: 1.6; }
+    .cake { margin: 22px auto 16px; font-size: clamp(4rem, 13vw, 6rem); line-height: 1; filter: drop-shadow(0 8px 8px #eeb5bf55); animation: bob 2.8s ease-in-out infinite; }
+    .music-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 54px;
+      padding: 0 25px;
+      border: 0;
+      border-radius: 999px;
+      color: white;
+      background: linear-gradient(135deg, #fa6689, #a45ad1);
+      box-shadow: 0 10px 22px #d86d9a44;
+      font: inherit;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform .2s, box-shadow .2s;
+    }
+    .music-button:hover { transform: translateY(-2px); box-shadow: 0 14px 26px #d86d9a55; }
+    .music-button:active { transform: translateY(0); }
+    .music-button:focus-visible { outline: 3px solid var(--gold); outline-offset: 4px; }
+    .music-icon { font-size: 1.2rem; }
+    .note { margin: 15px 0 0; color: #d2bee8; font-size: .82rem; }
+    .balloon { position: absolute; z-index: 0; font-size: clamp(3rem, 8vw, 5rem); filter: drop-shadow(0 8px 8px #8060a822); animation: float 5s ease-in-out infinite; }
+    .balloon.one { top: 3%; left: -8%; animation-delay: -1s; }
+    .balloon.two { top: 12%; right: -8%; animation-delay: -3s; }
+    .balloon.three { bottom: 1%; left: 0; font-size: clamp(2.5rem, 6vw, 4rem); animation-delay: -2s; }
+    .balloon.four { right: 1%; bottom: 0; font-size: clamp(2.5rem, 6vw, 4rem); animation-delay: -4s; }
+    .floating-balloons { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+    .floating-balloon { position: absolute; bottom: -12vh; font-size: clamp(2rem, 5vw, 3.5rem); opacity: 0; animation: rise var(--duration) linear var(--delay) infinite; }
+    #confetti { position: fixed; inset: 0; z-index: 3; width: 100%; height: 100%; pointer-events: none; }
+    @keyframes arrive { from { opacity: 0; transform: translateY(18px) scale(.97); } to { opacity: 1; transform: none; } }
+    @keyframes bob { 50% { transform: translateY(-8px) rotate(-2deg); } }
+    @keyframes float { 50% { transform: translateY(-16px) rotate(4deg); } }
+    @keyframes rise { 0% { transform: translate3d(0, 0, 0) rotate(-10deg); opacity: 0; } 10% { opacity: .88; } 85% { opacity: .8; } 100% { transform: translate3d(var(--drift), -120vh, 0) rotate(12deg); opacity: 0; } }
+    @media (max-width: 520px) {
+      body { padding: 18px; }
+      .card { border-radius: 26px; }
+      .balloon.one { left: -5%; top: -5%; }
+      .balloon.two { right: -5%; top: 0; }
+    }
+    @media (max-width: 760px) { .layout { grid-template-columns: 1fr; gap: 20px; } .form-card { order: 2; } }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; }
+    }
+  </style>
+</head>
+<body>
+  
+  <main class="scene">
+    <div class="layout">
+    <form class="form-card" id="birthdayForm">
+      <h2>Create a birthday wish</h2>
+      <p class="form-intro">Add their details and make this greeting personal. Their next birthday countdown updates live.</p>
+      <div class="countdown" aria-live="polite"><strong>Time until the next birthday</strong><span id="countdown">Choose a birth date to start</span></div>
+      <label class="field" for="personName">Birthday person's name
+        <input id="personName" name="name" type="text" maxlength="50" placeholder="e.g. Riya" required>
+      </label>
+      <label class="field" for="personAge">Age
+        <input id="personAge" name="age" type="number" min="1" max="150" placeholder="e.g. 25" required>
+      </label>
+      <label class="field" for="birthDate">Birth date
+        <input id="birthDate" name="birthDate" type="date" required>
+      </label>
+      <label class="field" for="birthdayMessage">Birthday message
+        <textarea id="birthdayMessage" name="message" maxlength="300" placeholder="Write a lovely birthday wish..." required></textarea>
+      </label>
+      <button class="save-button" type="submit">Show your wish</button>
+    </form>
+
+    </div>
+  </main>
+  <script>
+    const birthdayForm = document.querySelector('#birthdayForm');
+    const birthDateInput = document.querySelector('#birthDate');
+    const countdown = document.querySelector('#countdown');
+    function updateCountdown() {
+      if (!birthDateInput.value) return;
+      const [, month, day] = birthDateInput.value.split('-').map(Number);
+      const today = new Date(); today.setHours(0, 0, 0, 0);
+      let nextYear = today.getFullYear();
+      const makeBirthday = year => new Date(year, month - 1, Math.min(day, new Date(year, month, 0).getDate()));
+      let target = makeBirthday(nextYear);
+      if (target < today) target = makeBirthday(++nextYear);
+      let cursor = new Date(today), years = 0, months = 0;
+      while (new Date(cursor.getFullYear() + 1, cursor.getMonth(), cursor.getDate()) <= target) { cursor.setFullYear(cursor.getFullYear() + 1); years++; }
+      while (new Date(cursor.getFullYear(), cursor.getMonth() + 1, cursor.getDate()) <= target) { cursor.setMonth(cursor.getMonth() + 1); months++; }
+      countdown.textContent = `${years} years, ${months} months, ${Math.round((target - cursor) / 86400000)} days`;
+    }
+    birthDateInput.addEventListener('input', updateCountdown);
+    try {
+      const saved = JSON.parse(localStorage.getItem('birthdayWish'));
+      if (saved) { for (const [key, value] of Object.entries(saved)) { const input = birthdayForm.elements.namedItem(key); if (input) input.value = value; } updateCountdown(); }
+    } catch { /* Ignore unavailable or invalid saved data. */ }
+    birthdayForm.addEventListener('submit', event => {
+      event.preventDefault();
+      if (!birthdayForm.reportValidity()) return;
+      const birthday = Object.fromEntries(new FormData(birthdayForm));
+      birthday.name = birthday.name.trim(); birthday.message = birthday.message.trim();
+      try { localStorage.setItem('birthdayWish', JSON.stringify(birthday)); } catch { /* Continue to the wish page. */ }
+      window.location.href = 'wish.html';
+    });
+    updateCountdown();
+  </script>
+</body>
+</html>
